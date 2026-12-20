@@ -8,37 +8,48 @@ on:
 jobs:
   build-android:
     runs-on: ubuntu-latest
+    env:
+      WEB_DIR: .
 
     steps:
-      - name: Kodi yuklab olish
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Node.js o'rnatish
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Java (JDK 17) o'rnatish
-        uses: actions/setup-java@v4
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: 17
 
-      - name: Capacitor o'rnatish va Android qo'shish
+      - name: Install Capacitor and configure project
         run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init ALGORA uz.algora.app --web-dir .
+          test -f "$WEB_DIR/index.html" || (echo "Missing $WEB_DIR/index.html" && exit 1)
+          if [ ! -f package.json ]; then
+            npm init -y
+          fi
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          cat <<EOF > capacitor.config.json
+          {
+            "appId": "uz.algora.app",
+            "appName": "ALGORA",
+            "webDir": "$WEB_DIR"
+          }
+          EOF
           npx cap add android
-          npx cap sync
+          npx cap sync android
 
-      - name: Debug APK yig'ish
+      - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: APK ni Artifacts'ga yuklash
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: ALGORA-debug-apk

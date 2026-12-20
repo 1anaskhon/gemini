@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <title>ALGORA — Python o'zbek tilida</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Yuqori holat paneli (Top Stats Bar) -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">ALGORA</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill streak" title="Kundalik seriya">
+          <svg viewBox="0 0 24 24" class="icon-sm"><path fill="currentColor" d="M13.5 2s.5 3.5-2 6c-1.8 1.8-4.5 2.5-4.5 6.5A5 5 0 0 0 12 20a5 5 0 0 0 5-5c0-4.5-3.5-7-3.5-13z"/></svg>
+          <span id="streak-count">0</span>
+        </div>
+        <div class="stat-pill xp" title="Tajriba ballari">
+          <svg viewBox="0 0 24 24" class="icon-sm"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+          <span id="xp-count">0</span>
+        </div>
+        <div class="stat-pill hearts" title="Jonlar">
+          <svg viewBox="0 0 24 24" class="icon-sm"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A5.99 5.99 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="hearts-count">5</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Mavzuni almashtirish" title="Dark / Light">
+          <svg id="theme-icon" viewBox="0 0 24 24" class="icon-sm"></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Asosiy kontent -->
+    <main class="main-content">
+      <!-- 1. DARSLAR XARITASI -->
+      <section id="view-lessons" class="view active">
+        <div class="hero-card">
+          <div id="home-mascot" class="mascot-box"></div>
+          <div class="hero-speech">
+            <h2 id="greeting-title">Salom, bo'lajak dasturchi!</h2>
+            <p id="greeting-text">Bugun Python'da yana bir qadam olg'a boramizmi?</p>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>O'quv yo'nalish xaritasi</h3>
+          <span id="progress-badge" class="badge">0 / 5</span>
+        </div>
+
+        <div id="skill-tree" class="skill-tree"></div>
+      </section>
+
+      <!-- 2. PROFIL -->
+      <section id="view-profile" class="view">
+        <div class="profile-card">
+          <div id="profile-mascot" class="mascot-box lg"></div>
+          <h2>Python O'quvchisi</h2>
+          <p class="muted">Daraja: <strong id="profile-level">1-bosqich (Boshlovchi)</strong></p>
+          <div class="xp-bar-wrap">
+            <div id="profile-xp-bar" class="xp-bar-fill" style="width: 0%"></div>
+          </div>
+          <small id="profile-xp-next" class="muted">Keyingi darajagacha 100 XP</small>
+        </div>
+
+        <div class="stats-grid">
+          <div class="mini-card">
+            <span class="mini-val" id="stat-xp">0</span>
+            <span class="mini-lbl">Jami XP</span>
+          </div>
+          <div class="mini-card">
+            <span class="mini-val" id="stat-streak">0</span>
+            <span class="mini-lbl">Kunlik seriya</span>
+          </div>
+          <div class="mini-card">
+            <span class="mini-val" id="stat-completed">0</span>
+            <span class="mini-lbl">Tugatilgan dars</span>
+          </div>
+          <div class="mini-card">
+            <span class="mini-val" id="stat-hearts">5/5</span>
+            <span class="mini-lbl">Jonlar</span>
+          </div>
+        </div>
+
+        <div class="actions-card">
+          <button id="restore-hearts-btn" class="btn btn-secondary full">Jonlarni to'liq tiklash (5/5)</button>
+          <button id="reset-progress-btn" class="btn btn-danger-outline full">Progressni noldan boshlash</button>
+        </div>
+      </section>
+
+      <!-- 3. REYTING / YUTUQLAR -->
+      <section id="view-achievements" class="view">
+        <div class="section-header">
+          <h3>Yutuqlar va Nishonlar</h3>
+        </div>
+        <div id="badges-list" class="badges-list"></div>
+
+        <div class="section-header" style="margin-top: 24px;">
+          <h3>Haftalik Reyting (Demo)</h3>
+        </div>
+        <div id="leaderboard-list" class="leaderboard-list"></div>
+      </section>
+    </main>
+
+    <!-- DARS OYNA (Quiz Modal) -->
+    <div id="lesson-modal" class="lesson-modal hidden">
+      <div class="lesson-top">
+        <button id="close-lesson-btn" class="icon-btn" aria-label="Chiqish">✕</button>
+        <div class="lesson-progress-track">
+          <div id="lesson-progress-fill" class="lesson-progress-fill"></div>
+        </div>
+        <div class="stat-pill hearts">
+          <svg viewBox="0 0 24 24" class="icon-sm"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A5.99 5.99 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="lesson-hearts">5</span>
+        </div>
+      </div>
+
+      <div class="lesson-body">
+        <div class="mascot-row">
+          <div id="lesson-mascot" class="mascot-box sm"></div>
+          <div id="lesson-speech" class="speech-bubble">Savolga diqqat bilan qarang!</div>
+        </div>
+
+        <h3 id="question-prompt" class="question-prompt"></h3>
+        <pre id="question-code" class="code-box hidden"></pre>
+
+        <div id="interactive-area" class="interactive-area"></div>
+      </div>
+
+      <div id="feedback-bar" class="feedback-bar">
+        <div id="feedback-content" class="feedback-content hidden">
+          <strong id="feedback-title"></strong>
+          <p id="feedback-desc"></p>
+        </div>
+        <button id="check-btn" class="btn btn-primary full" disabled>Tekshirish</button>
+      </div>
+    </div>
+
+    <!-- DARS YAKUNI / NATIJA MODAL -->
+    <div id="result-modal" class="result-modal hidden">
+      <div class="result-card">
+        <div id="result-mascot" class="mascot-box lg"></div>
+        <h2 id="result-title">Ajoyib natija!</h2>
+        <p id="result-desc" class="muted">Siz darsni muvaffaqiyatli yakunladingiz.</p>
+        <div class="result-xp-badge" id="result-xp">+40 XP</div>
+        <button id="result-done-btn" class="btn btn-primary full">Davom etish</button>
+      </div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <!-- Pastki Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="lessons">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Darslar</span>
+      </button>
+      <button class="nav-item" data-tab="achievements">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+        <span>Reyting</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="./lessons.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
